@@ -1,15 +1,183 @@
 {
   "puzzles": [
     {
-      "date": "1964-12-15",
-      "file": "1964-12-15.xd",
-      "title": "New York Times, Tuesday, December 15, 1964",
+      "date": "2026-12-15",
+      "file": "uc261215.puz",
+      "title": "Origin Story",
+      "available": true
+    },
+    {
+      "date": "2026-12-14",
+      "file": "uc261214.puz",
+      "title": "A Daring Puzzle",
+      "available": true
+    },
+    {
+      "date": "2026-12-13",
+      "file": "uc261213.puz",
+      "title": "Themeless Sunday 211",
+      "available": true
+    },
+    {
+      "date": "2026-12-12",
+      "file": "uc261212.puz",
+      "title": "Universal Freestyle 251",
+      "available": true
+    },
+    {
+      "date": "2026-12-11",
+      "file": "uc261211.puz",
+      "title": "Quiet Time",
+      "available": true
+    },
+    {
+      "date": "2026-12-10",
+      "file": "uc261210.puz",
+      "title": "Recategorization",
+      "available": true
+    },
+    {
+      "date": "2026-12-09",
+      "file": "uc261209.puz",
+      "title": "Know Your Role",
+      "available": true
+    },
+    {
+      "date": "2026-12-08",
+      "file": "uc261208.puz",
+      "title": "Common Thread",
+      "available": true
+    },
+    {
+      "date": "2026-12-07",
+      "file": "uc261207.puz",
+      "title": "Dinner and a Show",
+      "available": true
+    },
+    {
+      "date": "2026-12-06",
+      "file": "uc261206.puz",
+      "title": "Themeless Sunday 210",
+      "available": true
+    },
+    {
+      "date": "2026-12-05",
+      "file": "uc261205.puz",
+      "title": "Universal Freestyle 250",
+      "available": true
+    },
+    {
+      "date": "2026-12-04",
+      "file": "uc261204.puz",
+      "title": "Stretching the Truth",
+      "available": true
+    },
+    {
+      "date": "2026-12-03",
+      "file": "uc261203.puz",
+      "title": "Fashion Royalty",
+      "available": true
+    },
+    {
+      "date": "2026-12-02",
+      "file": "uc261202.puz",
+      "title": "Get Hydrated",
+      "available": true
+    },
+    {
+      "date": "2026-12-01",
+      "file": "uc261201.puz",
+      "title": "Broken Links",
+      "available": true
+    },
+    {
+      "date": "2026-11-30",
+      "file": "uc261130.puz",
+      "title": "I Do Solemnly Swear",
+      "available": true
+    },
+    {
+      "date": "2026-11-29",
+      "file": "uc261129.puz",
+      "title": "Themeless Sunday 209",
+      "available": true
+    },
+    {
+      "date": "2026-11-28",
+      "file": "uc261128.puz",
+      "title": "Universal Freestyle 249",
+      "available": true
+    },
+    {
+      "date": "2026-11-27",
+      "file": "uc261127.puz",
+      "title": "Make a Splash",
+      "available": true
+    },
+    {
+      "date": "2026-11-26",
+      "file": "uc261126.puz",
+      "title": "Let's Go!",
+      "available": true
+    },
+    {
+      "date": "2026-11-25",
+      "file": "uc261125.puz",
+      "title": "Loops (Oops)",
       "available": true
     },
     {
       "date": "2026-11-24",
       "file": "uc261124.puz",
       "title": "Any Reservations?",
+      "available": true
+    },
+    {
+      "date": "2026-11-23",
+      "file": "uc261123.puz",
+      "title": "Snow Job",
+      "available": true
+    },
+    {
+      "date": "2026-11-22",
+      "file": "uc261122.puz",
+      "title": "Themeless Sunday 208",
+      "available": true
+    },
+    {
+      "date": "2026-11-21",
+      "file": "uc261121.puz",
+      "title": "Universal Freestyle 248",
+      "available": true
+    },
+    {
+      "date": "2026-11-20",
+      "file": "uc261120.puz",
+      "title": "Hits Different",
+      "available": true
+    },
+    {
+      "date": "2026-11-19",
+      "file": "uc261119.puz",
+      "title": "New Jobs",
+      "available": true
+    },
+    {
+      "date": "2026-11-18",
+      "file": "uc261118.puz",
+      "title": "Tinseltown",
+      "available": true
+    },
+    {
+      "date": "2026-11-17",
+      "file": "uc261117.puz",
+      "title": "Alphabet Soup",
+      "available": true
+    },
+    {
+      "date": "2026-11-16",
+      "file": "uc261116.puz",
+      "title": "Double-Doubles",
       "available": true
     }
   ]
