@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -642,7 +641,7 @@ export default function CrosswordPage() {
                               ? "bg-[#eee8d8] text-[#252525] hover:bg-[#e7c878]"
                               : "text-[#ccc] cursor-not-allowed"
                         }
-                      `}
+                      `} 
                     >
                       {day}
                     </button>

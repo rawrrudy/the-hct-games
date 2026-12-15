@@ -2,6 +2,7 @@ import { NextResponse, NextRequest, connection } from "next/server";
 import { readFile } from "fs/promises";
 import path from "path";
 import { parseCrossword } from "@/lib/crossword/parser";
+import { parsePuz } from "@/lib/crossword/puz-parser";
 
 interface ArchiveEntry {
   date: string;
@@ -61,8 +62,29 @@ export async function GET(request: NextRequest) {
       selectedPuzzle.file
     );
 
-    const source = await readFile(filePath, "utf-8");
-    const puzzle = parseCrossword(source);
+    const extension = path.extname(selectedPuzzle.file).toLowerCase();
+
+    const puzzle =
+      extension === ".puz"
+        ? parsePuz(
+            await readFile(filePath),
+            selectedPuzzle.date
+          )
+        : extension === ".xd"
+          ? parseCrossword(
+              await readFile(filePath, "utf-8")
+            )
+          : null;
+
+    if (!puzzle) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `Unsupported crossword format: ${extension}`,
+        },
+        { status: 400 }
+      );
+    }
 
     return NextResponse.json({
       success: true,
