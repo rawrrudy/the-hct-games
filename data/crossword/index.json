@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-16",
+      "file": "uc261216.puz",
+      "title": "Cash Flow Problem",
+      "available": true
+    },
+    {
       "date": "2026-12-15",
       "file": "uc261215.puz",
       "title": "Origin Story",
