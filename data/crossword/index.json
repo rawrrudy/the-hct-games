@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-17",
+      "file": "uc261217.puz",
+      "title": "The Kids Are All Right",
+      "available": true
+    },
+    {
       "date": "2026-12-16",
       "file": "uc261216.puz",
       "title": "Cash Flow Problem",
@@ -172,12 +178,6 @@
       "date": "2026-11-18",
       "file": "uc261118.puz",
       "title": "Tinseltown",
-      "available": true
-    },
-    {
-      "date": "2026-11-17",
-      "file": "uc261117.puz",
-      "title": "Alphabet Soup",
       "available": true
     }
   ]
