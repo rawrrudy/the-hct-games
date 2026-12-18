@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-18",
+      "file": "uc261218.puz",
+      "title": "S words",
+      "available": true
+    },
+    {
       "date": "2026-12-17",
       "file": "uc261217.puz",
       "title": "The Kids Are All Right",
@@ -172,12 +178,6 @@
       "date": "2026-11-19",
       "file": "uc261119.puz",
       "title": "New Jobs",
-      "available": true
-    },
-    {
-      "date": "2026-11-18",
-      "file": "uc261118.puz",
-      "title": "Tinseltown",
       "available": true
     }
   ]
