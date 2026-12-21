@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-21",
+      "file": "uc261221.puz",
+      "title": "Movin' on Up",
+      "available": true
+    },
+    {
       "date": "2026-12-20",
       "file": "uc261220.puz",
       "title": "Themeless Sunday 212",
@@ -172,12 +178,6 @@
       "date": "2026-11-22",
       "file": "uc261122.puz",
       "title": "Themeless Sunday 208",
-      "available": true
-    },
-    {
-      "date": "2026-11-21",
-      "file": "uc261121.puz",
-      "title": "Universal Freestyle 248",
       "available": true
     }
   ]
