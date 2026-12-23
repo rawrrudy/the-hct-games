@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-23",
+      "file": "uc261223.puz",
+      "title": "Short and Sweet",
+      "available": true
+    },
+    {
       "date": "2026-12-22",
       "file": "uc261222.puz",
       "title": "Eighty-Six",
@@ -172,12 +178,6 @@
       "date": "2026-11-24",
       "file": "uc261124.puz",
       "title": "Any Reservations?",
-      "available": true
-    },
-    {
-      "date": "2026-11-23",
-      "file": "uc261123.puz",
-      "title": "Snow Job",
       "available": true
     }
   ]
