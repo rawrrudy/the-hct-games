@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-24",
+      "file": "uc261224.puz",
+      "title": "Go Through the Motions",
+      "available": true
+    },
+    {
       "date": "2026-12-23",
       "file": "uc261223.puz",
       "title": "Short and Sweet",
@@ -172,12 +178,6 @@
       "date": "2026-11-25",
       "file": "uc261125.puz",
       "title": "Loops (Oops)",
-      "available": true
-    },
-    {
-      "date": "2026-11-24",
-      "file": "uc261124.puz",
-      "title": "Any Reservations?",
       "available": true
     }
   ]
