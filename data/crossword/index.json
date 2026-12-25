@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-25",
+      "file": "uc261225.puz",
+      "title": "Body Double",
+      "available": true
+    },
+    {
       "date": "2026-12-24",
       "file": "uc261224.puz",
       "title": "Go Through the Motions",
@@ -172,12 +178,6 @@
       "date": "2026-11-26",
       "file": "uc261126.puz",
       "title": "Let's Go!",
-      "available": true
-    },
-    {
-      "date": "2026-11-25",
-      "file": "uc261125.puz",
-      "title": "Loops (Oops)",
       "available": true
     }
   ]
