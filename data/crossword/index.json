@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-26",
+      "file": "uc261226.puz",
+      "title": "Universal Freestyle 253",
+      "available": true
+    },
+    {
       "date": "2026-12-25",
       "file": "uc261225.puz",
       "title": "Body Double",
@@ -172,12 +178,6 @@
       "date": "2026-11-27",
       "file": "uc261127.puz",
       "title": "Make a Splash",
-      "available": true
-    },
-    {
-      "date": "2026-11-26",
-      "file": "uc261126.puz",
-      "title": "Let's Go!",
       "available": true
     }
   ]
