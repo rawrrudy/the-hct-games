@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-28",
+      "file": "uc261228.puz",
+      "title": "Cuts in Line",
+      "available": true
+    },
+    {
       "date": "2026-12-27",
       "file": "uc261227.puz",
       "title": "Themeless Sunday 213",
@@ -172,12 +178,6 @@
       "date": "2026-11-29",
       "file": "uc261129.puz",
       "title": "Themeless Sunday 209",
-      "available": true
-    },
-    {
-      "date": "2026-11-28",
-      "file": "uc261128.puz",
-      "title": "Universal Freestyle 249",
       "available": true
     }
   ]
