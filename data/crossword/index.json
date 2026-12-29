@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-29",
+      "file": "uc261229.puz",
+      "title": "Flawless Fractions",
+      "available": true
+    },
+    {
       "date": "2026-12-28",
       "file": "uc261228.puz",
       "title": "Cuts in Line",
@@ -172,12 +178,6 @@
       "date": "2026-11-30",
       "file": "uc261130.puz",
       "title": "I Do Solemnly Swear",
-      "available": true
-    },
-    {
-      "date": "2026-11-29",
-      "file": "uc261129.puz",
-      "title": "Themeless Sunday 209",
       "available": true
     }
   ]
