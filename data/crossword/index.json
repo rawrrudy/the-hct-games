@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-30",
+      "file": "uc261230.puz",
+      "title": "Rack 'Em Up",
+      "available": true
+    },
+    {
       "date": "2026-12-29",
       "file": "uc261229.puz",
       "title": "Flawless Fractions",
@@ -172,12 +178,6 @@
       "date": "2026-12-01",
       "file": "uc261201.puz",
       "title": "Broken Links",
-      "available": true
-    },
-    {
-      "date": "2026-11-30",
-      "file": "uc261130.puz",
-      "title": "I Do Solemnly Swear",
       "available": true
     }
   ]
