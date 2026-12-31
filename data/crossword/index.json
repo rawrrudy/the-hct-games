@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2026-12-31",
+      "file": "uc261231.puz",
+      "title": "Bye Bye Bye",
+      "available": true
+    },
+    {
       "date": "2026-12-30",
       "file": "uc261230.puz",
       "title": "Rack 'Em Up",
@@ -172,12 +178,6 @@
       "date": "2026-12-02",
       "file": "uc261202.puz",
       "title": "Get Hydrated",
-      "available": true
-    },
-    {
-      "date": "2026-12-01",
-      "file": "uc261201.puz",
-      "title": "Broken Links",
       "available": true
     }
   ]
