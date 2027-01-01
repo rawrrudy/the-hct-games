@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2027-01-01",
+      "file": "uc270101.puz",
+      "title": "Gimme S'more!",
+      "available": true
+    },
+    {
       "date": "2026-12-31",
       "file": "uc261231.puz",
       "title": "Bye Bye Bye",
@@ -172,12 +178,6 @@
       "date": "2026-12-03",
       "file": "uc261203.puz",
       "title": "Fashion Royalty",
-      "available": true
-    },
-    {
-      "date": "2026-12-02",
-      "file": "uc261202.puz",
-      "title": "Get Hydrated",
       "available": true
     }
   ]
