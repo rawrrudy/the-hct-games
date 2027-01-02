@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -8,10 +7,17 @@ type Cell = {
   col: number;
 };
 
-type PlacedDomino = {
+type Domino = {
   id: number;
   values: [number, number];
-  cells: [Cell, Cell];
+};
+
+type Placement = {
+  id: number;
+  values: [number, number];
+  row: number;
+  col: number;
+  orientation: "horizontal" | "vertical";
 };
 
 const regions = [
@@ -28,15 +34,15 @@ const initialBoard = [
   ["D", "D", "D", "C"],
 ];
 
-const initialDominoes: [number, number][] = [
-  [1, 5],
-  [3, 3],
-  [2, 4],
-  [0, 6],
-  [1, 2],
-  [4, 5],
-  [0, 3],
-  [2, 6],
+const startingDominoes: Domino[] = [
+  { id: 1, values: [1, 5] },
+  { id: 2, values: [3, 3] },
+  { id: 3, values: [2, 4] },
+  { id: 4, values: [0, 6] },
+  { id: 5, values: [1, 2] },
+  { id: 6, values: [4, 5] },
+  { id: 7, values: [0, 3] },
+  { id: 8, values: [2, 6] },
 ];
 
 function Pip({ value }: { value: number }) {
@@ -80,125 +86,144 @@ function Pip({ value }: { value: number }) {
 }
 
 export default function PipsPage() {
-  const [dominoes, setDominoes] = useState(initialDominoes);
-  const [selectedDomino, setSelectedDomino] = useState<number | null>(null);
-  const [firstCell, setFirstCell] = useState<Cell | null>(null);
-  const [placements, setPlacements] = useState<PlacedDomino[]>([]);
-  const [message, setMessage] = useState("Select a domino to begin.");
+  const [dominoes, setDominoes] = useState(startingDominoes);
+  const [placements, setPlacements] = useState<Placement[]>([]);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [draggedId, setDraggedId] = useState<number | null>(null);
+  const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
+  const [hoverCell, setHoverCell] = useState<Cell | null>(null);
+  const [message, setMessage] = useState("Drag a domino onto the board.");
 
-  const occupiedCells = new Set(
-    placements.flatMap((placement) =>
-      placement.cells.map((cell) => `${cell.row}-${cell.col}`)
-    )
+  const occupied = new Set(
+    placements.flatMap((placement) => {
+      const secondRow =
+        placement.row +
+        (placement.orientation === "vertical" ? 1 : 0);
+
+      const secondCol =
+        placement.col +
+        (placement.orientation === "horizontal" ? 1 : 0);
+
+      return [
+        `${placement.row}-${placement.col}`,
+        `${secondRow}-${secondCol}`,
+      ];
+    })
   );
 
-  const handleCellClick = (row: number, col: number) => {
-    if (selectedDomino === null) {
-      setMessage("Select a domino from the tray first.");
-      return;
+  const isValidPlacement = (
+    row: number,
+    col: number,
+    direction: "horizontal" | "vertical"
+  ) => {
+    const secondRow = row + (direction === "vertical" ? 1 : 0);
+    const secondCol = col + (direction === "horizontal" ? 1 : 0);
+
+    if (secondRow >= 4 || secondCol >= 4) return false;
+
+    if (
+      occupied.has(`${row}-${col}`) ||
+      occupied.has(`${secondRow}-${secondCol}`)
+    ) {
+      return false;
     }
 
-    const key = `${row}-${col}`;
-
-    if (occupiedCells.has(key)) {
-      setMessage("That cell is already occupied, silly :P");
-      return;
-    }
-
-    if (!firstCell) {
-      setFirstCell({ row, col });
-      setMessage("Now select an adjacent cell.");
-      return;
-    }
-
-    const distance =
-      Math.abs(firstCell.row - row) +
-      Math.abs(firstCell.col - col);
-
-    if (distance !== 1) {
-      setMessage("Choose a cell directly beside the first one.");
-      return;
-    }
-
-    const domino = dominoes[selectedDomino];
-
-    const placement: PlacedDomino = {
-      id: selectedDomino,
-      values: domino,
-      cells: [firstCell, { row, col }],
-    };
-
-    setPlacements((previous) => [...previous, placement]);
-    setDominoes((previous) =>
-      previous.filter((_, index) => index !== selectedDomino)
-    );
-
-    setSelectedDomino(null);
-    setFirstCell(null);
-    setMessage("Domino placed! Select another one.");
+    return true;
   };
 
-  const handleDominoClick = (index: number) => {
-    if (selectedDomino === index) {
-      setSelectedDomino(null);
-      setFirstCell(null);
-      setMessage("Domino selection cancelled.");
+  const placeDomino = (id: number, row: number, col: number) => {
+    const domino = dominoes.find((item) => item.id === id);
+
+    if (!domino) return;
+
+    if (!isValidPlacement(row, col, orientation)) {
+      setMessage("That domino doesn't fit there. Try another position or rotate it.");
       return;
     }
 
-    setSelectedDomino(index);
-    setFirstCell(null);
-    setMessage("Select the first board cell.");
+    setPlacements((previous) => [
+      ...previous,
+      {
+        id,
+        values: domino.values,
+        row,
+        col,
+        orientation,
+      },
+    ]);
+
+    setDominoes((previous) => previous.filter((item) => item.id !== id));
+    setSelectedId(null);
+    setDraggedId(null);
+    setHoverCell(null);
+    setMessage("AWESOMESAUCE PLACEMENT!!! Keep going!");
+  };
+
+  const handleBoardClick = (row: number, col: number) => {
+    if (selectedId === null) {
+      setMessage("Select or drag a domino from the tray first.");
+      return;
+    }
+
+    placeDomino(selectedId, row, col);
+  };
+
+  const handleDragStart = (
+    event: React.DragEvent<HTMLButtonElement>,
+    id: number
+  ) => {
+    event.dataTransfer.setData("text/plain", String(id));
+    event.dataTransfer.effectAllowed = "move";
+    setDraggedId(id);
+    setSelectedId(id);
+  };
+
+  const handleDrop = (
+    event: React.DragEvent<HTMLButtonElement>,
+    row: number,
+    col: number
+  ) => {
+    event.preventDefault();
+
+    const id = Number(event.dataTransfer.getData("text/plain"));
+
+    if (id) placeDomino(id, row, col);
   };
 
   const resetGame = () => {
-    setDominoes(initialDominoes);
-    setSelectedDomino(null);
-    setFirstCell(null);
+    setDominoes(startingDominoes);
     setPlacements([]);
-    setMessage("Board reset. Select a domino to begin.");
+    setSelectedId(null);
+    setDraggedId(null);
+    setHoverCell(null);
+    setOrientation("horizontal");
+    setMessage("Board resetted! Drag a domino onto the board.");
   };
 
-  const getCellValue = (row: number, col: number) => {
-    for (const placement of placements) {
-      const cellIndex = placement.cells.findIndex(
-        (cell) => cell.row === row && cell.col === col
-      );
-
-      if (cellIndex !== -1) {
-        return placement.values[cellIndex];
-      }
-    }
-
-    return null;
+  const regionLabels: Record<string, string> = {
+    "0-0": "SUM = 6",
+    "0-2": "EQUAL",
+    "1-1": "SUM = 4", 
+    "2-0": "ALL DIFFERENT",
   };
 
-  const getRegionLabel = (row: number, col: number) => {
-    const labelPositions: Record<string, string> = {
-      "0-0": "A",
-      "0-2": "B",
-      "1-1": "C",
-      "2-0": "D",
-    };
-
-    const regionId = labelPositions[`${row}-${col}`];
-
-    return regions.find((region) => region.id === regionId)?.label;
-  };
-
+  const previewValid = 
+    hoverCell !== null &&
+    isValidPlacement(hoverCell.row, hoverCell.col, orientation);
+  
   return (
     <main className="min-h-screen bg-[#faf9f6] text-[#292929] px-5 py-10">
       <div className="max-w-4xl mx-auto">
         <header className="mb-10">
           <a href="/" className="text-sm text-[#999] hover:text-[#292929]">
-            ← The HCT Games
+             ← The HCT Games
           </a>
 
           <div className="mt-6 flex items-center justify-between">
             <div>
               <h1 className="text-4xl font-semibold tracking-tight">Pips</h1>
               <p className="text-sm text-[#999] mt-2">
-                A little logic goes a looooooooooooooong way :)
+                A little logic goes a looooooooooong way :)
               </p>
             </div>
 
@@ -224,51 +249,107 @@ export default function PipsPage() {
             </button>
           </div>
 
-          <div className="grid grid-cols-4 gap-1 w-full max-w-[440px] aspect-square">
+          <div
+            className="grid grid-cols-4 grid-rows-4 gap-1 w-full max-w-[440px] aspect-square relative"
+            onDragLeave={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                setHoverCell(null);
+              }
+            }}
+          >
             {initialBoard.flatMap((row, rowIndex) =>
               row.map((regionId, colIndex) => {
+                const key = `${rowIndex}-${colIndex}`;
                 const region = regions.find((r) => r.id === regionId)!;
-                const value = getCellValue(rowIndex, colIndex);
-                const isFirstCell =
-                  firstCell?.row === rowIndex &&
-                  firstCell?.col === colIndex;
+                const isHovered =
+                  hoverCell?.row === rowIndex &&
+                  hoverCell?.col === colIndex;
 
                 return (
                   <button
-                    key={`${rowIndex}-${colIndex}`}
-                    onClick={() => handleCellClick(rowIndex, colIndex)}
-                    style={{ backgroundColor: region.color }}
-                    className={`relative rounded-lg border-2 flex items-center justify-center transition
-                      ${isFirstCell ? "border-[#292929]" : "border-white/70"}
-                      ${value !== null ? "bg-opacity-100" : "hover:brightness-95"}
-                    `}
+                    key={key}
+                    onClick={() => handleBoardClick(rowIndex, colIndex)}
+                    onDragOver={(event) => {
+                      event.preventDefault();
+                      event.dataTransfer.dropEffect = "move";
+                      setHoverCell({ row: rowIndex, col: colIndex });
+                    }}
+                    onDrop={(event) => 
+                      handleDrop(event, rowIndex, colIndex)
+                    }
+                    onDragEnter={() =>
+                      setHoverCell({ row: rowIndex, col: colIndex })
+                    }
+                    style={{
+                      backgroundColor: region.color,
+                      gridRow: rowIndex + 1,
+                      gridColumn: colIndex + 1,
+                    }}
+                    className={`rounded-lg border-2 border-white/70 relative transition-colors ${
+                      isHovered
+                        ? previewValid
+                          ? "!border-[#a58b4c] brightness-95"
+                          : "!border-red-400 brightness-95"
+                        : ""
+                    }`}
                   >
-                    {getRegionLabel(rowIndex, colIndex) && (
-                      <span className="absolute top-2 left-2 text-[9px] font-semibold tracking-wide">
-                        {getRegionLabel(rowIndex, colIndex)}
-                      </span>
-                    )}
-
-                    {value !== null && (
-                      <div className="w-[65%] h-[65%]">
-                        <Pip value={value} />
-                      </div>
-                    )}
-
-                    {isFirstCell && (
-                      <span className="absolute bottom-2 text-[9px] font-semibold">
-                        FIRST
+                    {regionLabels[key] && (
+                      <span className="absolute top-2 left-2 text-[9px] font-semibold z-0">
+                        {regionLabels[key]}
                       </span>
                     )}
                   </button>
                 );
               })
             )}
+
+            {placements.map((placement) => {
+              const horizontal = placement.orientation === "horizontal";
+
+              return (
+                <div
+                  key={placement.id}
+                  style={{
+                    gridRow: `${placement.row + 1} / span ${horizontal ? 1 : 2}`,
+                    gridColumn: `${placement.col + 1} / span ${horizontal ? 2 : 1}`,
+                  }}
+                  className={`z-10 min-w-0 min-h-0 bg-white border-2 border-[#d7d2c8] rounded-lg shadow-sm flex overflow-hidden ${
+                    horizontal ? "flex-row" : "flex-col"
+                  }`}
+                >
+                  <div className="flex-1 min-w-0 min-h-0 p-1">
+                    <Pip value={placement.values[0]} />
+                  </div>
+
+                  <div
+                    className={`bg-[#d7d2c8] shrink-0 ${
+                      horizontal ? "w-px my-1" : "h-px mx-1"
+                    }`}
+                  />
+
+                  <div className="flex-1 mmin-w-0 min-h-0 p-1">
+                    <Pip value={placement.values[1]} />
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
-          <p className="text-xs text-[#999] mt-4 text-center min-h-5">
-            {message}
-          </p>
+          <div className="w-full max-w-[440px] flex items-center justify-between mt-5">
+            <p className="text-xs text-[#999] min-yh-5">{message}</p>
+
+            <button
+              onClick={() =>
+                setOrientation((previous) =>
+                  previous === "horizontal" ? "vertical" : "horizontal"
+                )
+              }
+              className="text-xs border border-[#e8e5df] bg-white rounded-md px-3 py-2 hover:border-[#c5a85b] transition"
+            >
+              <span className="mr-2">↻</span>
+              Rotate {orientation}
+            </button>
+          </div>
 
           <div className="w-full max-w-[440px] mt-10">
             <div className="flex items-center justify-between mb-4">
@@ -279,26 +360,36 @@ export default function PipsPage() {
             </div>
 
             <div className="grid grid-cols-4 gap-3">
-              {dominoes.map((domino, index) => (
+              {dominoes.map((domino) => (
                 <button
-                  key={`${domino[0]}-${domino[1]}-${index}`}
-                  onClick={() => handleDominoClick(index)}
-                  className={`flex aspect-[2/1] bg-white border rounded-lg p-1 transition
-                    ${
-                      selectedDomino === index
-                        ? "border-[#a58b4c] ring-2 ring-[#a58b4c]/20"
-                        : "border-[#e8e5df] hover:border-[#c5a85b]"
-                    }
-                  `}
+                  key={domino.id}
+                  draggable
+                  onDragStart={(event) => handleDragStart(event, domino.id)}
+                  onDragEnd={() => {
+                    setDraggedId(null);
+                    setHoverCell(null);
+                  }}
+                  onClick={() => {
+                    setSelectedId(domino.id);
+                    setDraggedId(null);
+                    setMessage("Now click an empty board cell to place this domino.");
+                  }}
+                  className={`flex aspect-[2/1] bg-white border rounded-lg p-1 cursor-grab active:cursor-grabbing transition-all duration-150 ${
+                    selectedId === domino.id
+                      ? "border-[#a58b4c] ring-2 ring-[#a58b4c]/20 scale-[1.03]"
+                      : "border-[#e8e5df] hover:border-[#c5a85b] hover:-translate-y-0.5"
+                  } ${
+                    draggedId === domino.id ? "opacity-40 scale-95" : ""
+                  }`}
                 >
-                  <div className="flex-1">
-                    <Pip value={domino[0]} />
+                  <div className="flex-1 min-w-0">
+                    <Pip value={domino.values[0]} />
                   </div>
 
-                  <div className="w-px bg-[#e8e5df] my-1" />
+                  <div className="w-px bg-[#e8e5df] my-1 shrink-0" />
 
-                  <div className="flex-1">
-                    <Pip value={domino[1]} />
+                  <div className="flex-1 min-w-0">
+                    <Pip value={domino.values[1]} />
                   </div>
                 </button>
               ))}
