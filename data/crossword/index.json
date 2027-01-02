@@ -1,6 +1,12 @@
 {
   "puzzles": [
     {
+      "date": "2027-01-02",
+      "file": "uc270102.puz",
+      "title": "Universal Freestyle 254",
+      "available": true
+    },
+    {
       "date": "2027-01-01",
       "file": "uc270101.puz",
       "title": "Gimme S'more!",
@@ -172,12 +178,6 @@
       "date": "2026-12-04",
       "file": "uc261204.puz",
       "title": "Stretching the Truth",
-      "available": true
-    },
-    {
-      "date": "2026-12-03",
-      "file": "uc261203.puz",
-      "title": "Fashion Royalty",
       "available": true
     }
   ]
