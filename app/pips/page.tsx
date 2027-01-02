@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DragEvent } from "react";
 
 type Cell = {
   row: number;
@@ -169,7 +170,7 @@ export default function PipsPage() {
   };
 
   const handleDragStart = (
-    event: React.DragEvent<HTMLButtonElement>,
+    event: DragEvent<HTMLButtonElement>,
     id: number
   ) => {
     event.dataTransfer.setData("text/plain", String(id));
@@ -179,7 +180,7 @@ export default function PipsPage() {
   };
 
   const handleDrop = (
-    event: React.DragEvent<HTMLButtonElement>,
+    event: DragEvent<HTMLButtonElement>,
     row: number,
     col: number
   ) => {
@@ -303,7 +304,7 @@ export default function PipsPage() {
               })
             )}
 
-            {placements.map((placement) => {
+            {placements.map((placement: Placement) => {
               const horizontal = placement.orientation === "horizontal";
 
               return (
@@ -327,7 +328,7 @@ export default function PipsPage() {
                     }`}
                   />
 
-                  <div className="flex-1 mmin-w-0 min-h-0 p-1">
+                  <div className="flex-1 min-w-0 min-h-0 p-1">
                     <Pip value={placement.values[1]} />
                   </div>
                 </div>
@@ -336,7 +337,7 @@ export default function PipsPage() {
           </div>
 
           <div className="w-full max-w-[440px] flex items-center justify-between mt-5">
-            <p className="text-xs text-[#999] min-yh-5">{message}</p>
+            <p className="text-xs text-[#999] min-h-5">{message}</p>
 
             <button
               onClick={() =>
